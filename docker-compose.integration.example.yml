@@ -1,0 +1,19 @@
+# Example snippet for kreier/second-brain/docker-compose.yml
+# Replace the local `build: ./curator` block with the published container image.
+
+services:
+  curator:
+    image: ghcr.io/kreier/curator:latest
+    container_name: second-brain-curator
+    restart: unless-stopped
+    ports:
+      - "8001:8001"
+    environment:
+      - MEMORY_PATH=/memory
+      - SQLITE_DB=${SQLITE_DB:-second_brain.db}
+      - CURATOR_BATCH_SIZE=${CURATOR_BATCH_SIZE:-50}
+      - CURATOR_SIMILARITY_THRESHOLD=${CURATOR_SIMILARITY_THRESHOLD:-0.85}
+    volumes:
+      - ${MEMORY_PATH:-./data/memory}:/memory
+    networks:
+      - second-brain-net

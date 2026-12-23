@@ -1,0 +1,27 @@
+# =============================================================================
+# Standalone Curator Docker Compose (local development & testing)
+# For integration into kreier/second-brain, see INTEGRATION.md.
+# =============================================================================
+
+services:
+  curator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: second-brain-curator
+    restart: unless-stopped
+    ports:
+      - "${CURATOR_PORT:-8001}:8001"
+    environment:
+      - MEMORY_PATH=/memory
+      - SQLITE_DB=${SQLITE_DB:-second_brain.db}
+      - CURATOR_BATCH_SIZE=${CURATOR_BATCH_SIZE:-50}
+      - CURATOR_SIMILARITY_THRESHOLD=${CURATOR_SIMILARITY_THRESHOLD:-0.85}
+    volumes:
+      - ${MEMORY_PATH:-./data/memory}:/memory
+    networks:
+      - second-brain-net
+
+networks:
+  second-brain-net:
+    driver: bridge

@@ -1,0 +1,13 @@
+.git
+.github
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+.coverage
+data/
+tests/
+*.md
+.env
+.env.*
+!.env.example
