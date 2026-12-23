@@ -54,7 +54,7 @@ In `kreier/second-brain/docker-compose.yml`, replace the local `build: ./curator
       - second-brain-net
 ```
 
-For reproducible deployments on the Tanix TX3 Mini (`linux/arm64`), pin a semantic release tag such as `ghcr.io/kreier/curator:v0.2.0` instead of `:latest`.
+For reproducible deployments on the Tanix TX3 Mini (`linux/arm64`), pin a semantic release tag such as `ghcr.io/kreier/curator:v0.1.0` instead of `:latest`.
 
 ## Alternative: Local Git Submodule / Build Context
 
