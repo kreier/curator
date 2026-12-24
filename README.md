@@ -1,5 +1,8 @@
 # Curator
 
+![GitHub License](https://img.shields.io/github/license/kreier/curator)
+![GitHub Release](https://img.shields.io/github/v/release/kreier/curator)
+
 Standalone, Dockerized ingestion, normalization, deduplication, and archival service for [`kreier/second-brain`](https://github.com/kreier/second-brain).
 
 This repository holds the separately maintained **Phase 2 — Curator Pipeline & Service** extracted from `kreier/second-brain` so it can be developed, tested, versioned, and published as a multi-architecture container image (`ghcr.io/kreier/curator`, `linux/amd64` and `linux/arm64` for the Tanix TX3 Mini).
